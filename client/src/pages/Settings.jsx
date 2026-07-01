@@ -14,7 +14,7 @@ const Settings = () => {
       {/* Profile Section */}
       <div className="glass-card p-6 mb-6">
         <h2 className="font-bold text-gray-900 mb-6">Profile</h2>
-        <div className="flex items-center gap-6 mb-8">
+        <div className="flex flex-col sm:flex-row items-center gap-6 mb-8 text-center sm:text-left">
           <img
             src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.name || 'User'}&backgroundColor=b6e3f4`}
             alt="Avatar"

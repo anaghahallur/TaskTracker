@@ -64,8 +64,8 @@ const Analytics = () => {
       </div>
 
       {/* Top Stats Row */}
-      <div className="grid grid-cols-4 gap-6 mb-6">
-        <div className="glass-card p-5 text-center">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-6">
+        <div className="glass-card p-4 sm:p-5 text-center">
           <p className="text-gray-500 text-sm font-medium mb-2">Total Tasks</p>
           <p className="text-3xl font-bold text-gray-900">{stats?.totalTasks || 0}</p>
         </div>
@@ -83,7 +83,7 @@ const Analytics = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-6 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
         {/* Priority Breakdown */}
         <div className="glass-card p-6">
           <h2 className="font-bold text-gray-900 mb-6">Priority Breakdown</h2>

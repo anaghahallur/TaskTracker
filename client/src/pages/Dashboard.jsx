@@ -93,37 +93,37 @@ const Dashboard = () => {
   return (
     <div className="flex flex-col gap-6 max-w-[1200px] mx-auto">
       {/* Header */}
-      <header className="flex justify-between items-center mb-2">
+      <header className="flex flex-col lg:flex-row justify-between lg:items-center mb-6 gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
             Welcome back, {user?.name?.split(' ')[0]}! <span className="text-2xl">👋</span>
           </h1>
           <p className="text-gray-500 text-sm mt-1">Here's what's happening with your tasks today.</p>
         </div>
-        <div className="flex items-center gap-4">
-          <div className="relative">
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 lg:gap-4 w-full lg:w-auto">
+          <div className="relative flex-1 lg:flex-none">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
             <input
               type="text"
               placeholder="Search tasks..."
-              className="pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary-100 focus:border-primary-300 w-64 shadow-sm"
+              className="pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary-100 focus:border-primary-300 w-full lg:w-64 shadow-sm"
             />
           </div>
-          <button className="p-2.5 rounded-xl border border-gray-200 text-gray-500 hover:bg-gray-50 relative">
+          <button className="p-2.5 rounded-xl border border-gray-200 text-gray-500 hover:bg-gray-50 relative shrink-0">
             <Bell size={20} />
             <span className="absolute top-2 right-2.5 w-2 h-2 bg-primary-500 rounded-full border-2 border-white"></span>
           </button>
           <button
             onClick={() => { setEditingTask(null); setIsModalOpen(true); }}
-            className="bg-gradient-to-r from-primary-500 to-primary-600 text-white px-5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 hover:shadow-lg hover:shadow-primary-500/30 transition-shadow"
+            className="bg-gradient-to-r from-primary-500 to-primary-600 text-white px-4 sm:px-5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 hover:shadow-lg hover:shadow-primary-500/30 transition-shadow shrink-0 whitespace-nowrap"
           >
-            <Plus size={18} /> New Task
+            <Plus size={18} /> <span className="hidden sm:inline">New Task</span>
           </button>
         </div>
       </header>
 
       {/* Stats Row */}
-      <div className="grid grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
         {statCards.map((stat, i) => (
           <div key={i} className="glass-card p-5 flex items-center gap-4">
             <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold ${stat.bg} ${stat.color}`}>
@@ -137,20 +137,20 @@ const Dashboard = () => {
         ))}
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Main Task List */}
-        <div className="col-span-2 glass-card p-6 flex flex-col h-full min-h-[400px]">
+        <div className="lg:col-span-2 glass-card p-4 sm:p-6 flex flex-col h-full min-h-[400px]">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
               Tasks Overview <span className="text-primary-500">✨</span>
             </h2>
-            <div className="flex bg-gray-100/50 p-1 rounded-lg">
+            <div className="flex overflow-x-auto pb-1 -mb-1 bg-gray-100/50 p-1 rounded-lg">
               {['All', 'Pending', 'In Progress', 'Completed'].map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setFilter(tab)}
                   className={clsx(
-                    "px-4 py-1.5 rounded-md text-xs font-medium transition-colors",
+                    "px-3 sm:px-4 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap",
                     filter === tab ? "bg-white text-primary-600 shadow-sm" : "text-gray-500 hover:text-gray-900"
                   )}
                 >
@@ -309,7 +309,7 @@ const Dashboard = () => {
       </div>
 
       {/* Bottom Row */}
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Priority Breakdown - Now with custom DonutChart */}
         <div className="glass-card p-6 flex flex-col">
           <h2 className="font-bold text-gray-900 mb-4">Priority Breakdown</h2>

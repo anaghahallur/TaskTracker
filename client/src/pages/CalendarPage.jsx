@@ -66,9 +66,9 @@ const CalendarPage = () => {
         <p className="text-sm text-gray-500 mt-1">View your tasks on a calendar</p>
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Calendar Grid */}
-        <div className="col-span-2 glass-card p-6">
+        <div className="lg:col-span-2 glass-card p-4 sm:p-6">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-lg font-bold text-gray-900">{monthName}</h2>
             <div className="flex items-center gap-2">
@@ -103,7 +103,7 @@ const CalendarPage = () => {
                   key={i}
                   onClick={() => day && setSelectedDate(day)}
                   className={clsx(
-                    "h-20 rounded-xl p-2 text-sm cursor-pointer transition-all border",
+                    "h-16 sm:h-20 rounded-xl p-1 sm:p-2 text-sm cursor-pointer transition-all border",
                     day ? 'hover:border-primary-200 hover:shadow-sm' : 'cursor-default',
                     isToday(day) ? 'bg-primary-50 border-primary-200' : 'border-transparent',
                     selectedDate === day && day ? 'border-primary-400 bg-primary-50 shadow-sm' : '',
